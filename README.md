@@ -36,11 +36,16 @@ For circular accuracy $`0\lt \epsilon\le\pi/16`$ and success probability at leas
 
 The powers of loop length, reciprocal overlap and accuracy therefore match up to logarithms in the lower-bound regime. The theorem counts every consumed copy. The [precise model](science/model.md) defines the worst-case copy cap and distinguishes overlap amplitude from squared fidelity.
 
+## Run the loop-phase estimator
+
+1. **Prepare the target and phase register.** Request one specimen from source 1 and keep it coherent as the target. For the desired circular accuracy $`\epsilon`$, [prepare](science/algorithm.md#1-an-ideal-phase-estimation-circuit) $`t=\lceil\log_2(16\pi/\epsilon)\rceil`$ phase qubits in the uniform superposition. The grid has $`F=2^t`$ points.
+2. **Apply the controlled loops.** For phase qubit $`k`$, execute $`2^k`$ controlled traversals in loop order. Use the overlap bound $`c`$ and the [per-edge tolerance](science/algorithm.md#2-compile-every-transport-coherently) to compile each edge transport. The [selector circuit](science/transport.md#5-the-inherited-polar-compiler-and-its-clean-ancilla-guarantee) calls reflections associated with the two endpoint labels. Across the phase register there are exactly $`F-1`$ traversals. The ideal loop returns the target ray with eigenvalue $`e^{-i\Phi}`$.
+3. **Realize each reflection from fresh specimens.** Count the reflection occurrences $`Q`$ in the expanded circuit and assign $`m=\lceil400\pi^2Q\rceil`$ specimens to each. For a reflection associated with label $`j`$, request a fresh specimen from that source, apply a [controlled partial swap](science/resources.md#gate-implementation-and-live-memory) to the target and specimen with angle $`\pi/m`$, and discard the specimen. Repeat $`m`$ times while retaining the target and controls. The partial swap uses two controlled swaps and a known phase gate with a clean work qubit. Count the allocated copies even on inactive control branches.
+4. **Read and decode the phase.** Apply the inverse quantum Fourier transform to the phase register and measure it in the computational basis. For outcome $`y`$, return $`-2\pi y/F\pmod{2\pi}`$, equivalently the integer pair $`(y,F)`$ with this sign convention. The [combined error budget](science/algorithm.md#4-finite-gate-errors-and-the-final-success-bound) gives circular error at most $`\epsilon`$ with probability at least $`2/3`$.
+
+This schedule consumes $`1+Qm`$ specimens, including the initial target, and keeps only one current program specimen alongside the target and work registers. Charge the classical polar phase-sequence compilation and the known gates separately. The [related-work account](references/related-work.md) credits the direct-rotation, QSVT, phase-estimation and sample-simulation ingredients.
+
 ## Why weak visibility is avoidable
-
-For adjacent pure-state projectors $`P,Q`$, the unitary $`\mathrm{sign}(P+Q-I)`$ transports one ray to the other with the phase of their overlap. Composing these transports around the loop returns the starting state with eigenvalue $`e^{-i\Phi}`$. Phase estimation reads that eigenvalue.
-
-The transport is implemented using established polar-decomposition machinery. Controlled partial swaps then simulate every required reflection from fresh copies, with a fixed control phase and an explicit error budget. The [related-work account](references/related-work.md) credits the direct-rotation, QSVT, phase-estimation and sample-simulation ingredients.
 
 The lower-bound family has
 
