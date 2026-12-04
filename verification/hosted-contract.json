@@ -284,6 +284,30 @@
         "\u03b2",
         "(9)"
       ]
+    },
+    {
+      "path": "science/single-copy.md",
+      "index": 5,
+      "source_sha256": "2a033a9b6f60542d8321f5d36ad2cf77e7aa2f5c07a8dff7ed4ee90fd3de6c29",
+      "required_text": ["O", "Ld", "L", "c", "\u03b5"]
+    },
+    {
+      "path": "science/single-copy.md",
+      "index": 23,
+      "source_sha256": "86f914ca4e25ebdbbe0defe6162adf4724eedd2e43d5581f9a0a0a42c52e445b",
+      "required_text": ["M", "S", "d", "P", "g"]
+    },
+    {
+      "path": "science/single-copy.md",
+      "index": 61,
+      "source_sha256": "6c65d050f8d053b19a0d15ebd4a76c92f960b13035f55e3507888a8d1328ca36",
+      "required_text": ["Tr", "t", "P", "d", "\u03b1"]
+    },
+    {
+      "path": "science/single-copy.md",
+      "index": 67,
+      "source_sha256": "9e9e9defeb47b227f10d9f7bb738945296317a33f083a6d5f950c3c344a77fd7",
+      "required_text": ["Var", "Im", "w", "3", "L", "s", "c"]
     }
   ]
 }

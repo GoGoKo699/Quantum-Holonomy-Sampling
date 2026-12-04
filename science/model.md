@@ -83,7 +83,7 @@ N^*_{L,d}(c,\epsilon)
 \frac{(1-2c)L^2}{144c^2\epsilon^2}.
 ```
 
-Consequently the dependence on $`L`$, $`c`$ and $`\epsilon`$ is optimal up to logarithms in that lower-bound regime. The upper theorem is dimension independent as a copy bound. The converse is a worst-case statement for dimensions at least $`L`$; it does not assert the same uniform small-$`c`$ law at a fixed smaller dimension or near $`c=1`$.
+Consequently the streaming algorithm attains the optimal powers of loop length, overlap and accuracy up to logarithms. Its copy bound is dimension independent. The converse is a worst-case statement for dimensions at least $`L`$ and overlap amplitudes bounded below by $`c\le1/4`$.
 
 At $`c=1`$, all adjacent rays coincide, hence $`\Phi=0`$. This endpoint illustrates why the restricted range of the matching lower bound is substantive.
 
@@ -115,3 +115,7 @@ must have $`b\ge c^{-2}/(128C_0^{1/3})`$. The unrestricted construction uses $`N
 The lower family is the same well-conditioned sparse cycle used in the unrestricted converse. Its [optimal block information](block-information.md) and a fixed-source adaptive transcript comparison supply the additional obstruction. The root-fidelity law in [Quantum Fidelity Coherence](https://github.com/GoGoKo699/Quantum-Fidelity-Coherence) is a different theorem; its general transcript method is the shared proof ingredient. At fixed finite dimension, one-copy tomography gives $`O_d(c^{-2}\epsilon^{-2})`$ copies, so the dimension condition cannot simply be omitted.
 
 The [run tradeoff](run-tradeoff.md) fills in the intermediate budgets and the accuracy dependence. For four sources and integer $`b\ge4`$, let $`T=\epsilon^{-2}\max\{c^{-2},c^{-8}b^{-3}\}`$. The dimension-independent construction uses $`O(T)`$ copies. The matching converse holds at $`d\ge9216T^2`$ for $`b\lt c^{-2}`$, and at $`d\ge4`$ for $`b\ge c^{-2}`$.
+
+## 7. One copy per complete reset
+
+The [single-copy receiver](single-copy.md) uses $`O(Ld+L^2c^{-2}\epsilon^{-2})`$ copies and can reset completely after each specimen. Its separate basis measurements and classical processing attain the same unrestricted copy order when $`L\le d=O(Lc^{-2}\epsilon^{-2})`$ and $`0\lt c\le1/4`$. A further one-copy lower bound of $`\Omega(\sqrt d)`$ follows by comparing fixed and refreshed orientations. The two results leave a dimension gap, while the four-state intermediate-run law has its own stated dimension regime.

@@ -17,7 +17,7 @@ The [thirty-milestone map](MILESTONES.md) has **12 background/preliminaries targ
 | M13–M18 | How does the coherent algorithm meet the general copy scale? | Transport, readout, sample simulation, the unrestricted converse, and the direct-cycle benchmark. |
 | M19–M24 | What can an optimal short block reveal about phase? | Orbit Gram representation, exact four-copy information, and the uniform winding/Jensen estimate. |
 | M25–M28 | How does the complete-reset limit constrain copy cost? | Stock padding, transcript information for fixed sources, and a matching four-bank measurement. |
-| M29–M30 | Where does the result apply, and how do the sister methods connect? | Fixed-dimensional tomography, accurate attribution, operational boundaries, and synthesis. |
+| M29–M30 | When do one-copy runs suffice, and how do the measurement routes compare? | Isotropic tangent errors, dimension-dependent feasibility, resource costs and the inherited transcript method. |
 
 Watrous supplies states, channels, measurements, distinguishability, information, permutation symmetry, and Haar averaging. The projector transport, Fourier circuit, polar compilation, sample simulator, four-bank variance calculation, and phase-specific transcript argument are developed in the project. Primary research citations remain necessary for inherited ingredients; they are not additional educational anchors.
 
@@ -31,7 +31,7 @@ Watrous supplies states, channels, measurements, distinguishability, information
 
 The [transport](../science/transport.md) retains each local overlap phase while removing attenuation. The [algorithm](../science/algorithm.md) closes the loop, reads its eigenphase, and allocates finite errors. The [resources](../science/resources.md) replace reflection queries with consumed specimen programs and charge gates, live memory, and classical compilation separately.
 
-The [unrestricted lower bound](../science/lower-bound.md) uses a physical sparse Gram family and finite discrimination. For general loop length, it matches the upper theorem's powers up to logarithms in the stated regime. At four states and fixed small accuracy the upper budget is $`O(c^{-2})`$ copies, with no overlap logarithm in the copy count.
+The [unrestricted lower bound](../science/lower-bound.md) uses a physical sparse Gram family and finite discrimination. The streaming algorithm matches its powers up to logarithms. At four states and fixed small accuracy the upper budget is $`O(c^{-2})`$ copies, with no overlap logarithm in the copy count.
 
 ## Follow the complete-reset tradeoff
 
@@ -49,7 +49,7 @@ For $`4\le b\lt c^{-2}`$, the converse uses a sufficient dimension threshold qua
 
 ## Read the boundary with the theorem
 
-At fixed finite dimension, separate-copy tomography reaches $`O_d(c^{-2}\epsilon^{-2})`$ copies and permits $`b=1`$. The dimension condition is therefore part of the operational conclusion. Consumed copies per complete reset also remain distinct from simultaneous quantum width, circuit depth, and elapsed time.
+[The single-copy receiver](../science/single-copy.md) reaches $`O(Ld+L^2c^{-2}\epsilon^{-2})`$ copies with $`b=1`$. [Bridge §13](WATROUS_BRIDGE.md#13-phase-from-one-copy-per-run) explains why the dimension contribution enters additively. Compare the separate basis rotations with streaming transport and collective bank measurements while tracking consumed copies per run, simultaneous width, and gate costs.
 
 The sister's root-fidelity theorem concerns a different target. Its reset model and fixed-source comparison method transfer after their assumptions are checked; its numerical fidelity tradeoff is not substituted for a phase theorem. [Related work](../references/related-work.md) credits replica hierarchies, cycle tests, collective overlap measurements, polar compilation, sample simulation, and quantum U-statistics. The [verification guide](../verification/README.md) separates finite algebraic/circuit checks from the analytical universal proofs.
 

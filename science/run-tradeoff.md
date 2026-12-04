@@ -117,7 +117,7 @@ Apply the [fixed-source transcript transfer](coherent-runs.md#2-finite-adaptive-
 
 When $`b\lt c^{-2}`$, the exponential is bounded by an absolute constant, and $`T=\epsilon^{-2}c^{-8}b^{-3}`$. If $`N\lt T`$ and $`d\ge9216T^2`$, then $`d\ge32N`$ and the last term is at most $`1/12`$. With $`h=4\epsilon`$, reaching total variation $`1/3`$ therefore requires $`N=\Omega(T)`$. If $`N\ge T`$, the conclusion already holds. For $`b\ge c^{-2}`$, the [unrestricted sparse-cycle lower bound](lower-bound.md) gives $`\Omega(\epsilon^{-2}c^{-2})`$ at every $`d\ge4`$. This completes the stated minimax law.
 
-The small-dimension regime can behave differently. At each fixed finite $`d`$, [separate-copy tomography](coherent-runs.md#5-why-the-dimension-qualification-is-necessary) attains overlap and accuracy exponents $`O_d(c^{-2}\epsilon^{-2})`$ with $`b=1`$. The new converse makes no simultaneous-width claim. Unknown mixed states, changing source orientations, passive-only optical access and preparation costs are outside the theorem.
+For four states the [single-copy receiver](single-copy.md) uses $`O(d+c^{-2}\epsilon^{-2})`$ copies. Thus one-copy runs attain the unrestricted order throughout a dimension range that grows with the copy scale. The converse above concerns consumed copies per run. Unknown mixed states, changing source orientations, passive-only optical access and preparation costs are outside the theorem.
 
 ## Attribution and reproduction
 

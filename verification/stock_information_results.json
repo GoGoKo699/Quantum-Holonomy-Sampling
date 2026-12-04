@@ -2,7 +2,7 @@
   "status": "all assertions passed",
   "cases": 27,
   "metadata": {
-    "python": "3.12.14",
+    "python": "3.12.16",
     "numpy": "2.3.5",
     "scipy": "1.17.0",
     "hessian_quadrature_nodes": 8,
@@ -10,7 +10,7 @@
       "verification/stock_information_checks.py": "911c0e79477c92df6992c8e413b16ff6a63ab2bf80fc0ce80cbdf422255d22d1",
       "verification/requirements-phase.txt": "ad291935bab4da194a85b299d0d08572424270287fc4eeb6c5638c717b952ffa",
       "science/block-information.md": "5907ca562a3bfcb37d02e49fef548fd61a68de5a33b67c0f81da45f74a6b90b4",
-      "science/coherent-runs.md": "bc68f022796b875f4a8ce7816fd4a68fbff44fde1fd671e58421f8a2407b0fee"
+      "science/coherent-runs.md": "a65e40e958b22079e37bb1adf601620b06fa0d15443935e0f1f7808bfb9774f2"
     }
   },
   "records": [
