@@ -1,0 +1,89 @@
+name: Revision hosted mathematics
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/revision-hosted-validation.yml'
+      - 'verification/hosted_validation/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: revision-hosted-validation-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'merlin/revision-20261204T061610Z-hosted-validation'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CAPTURE_REVISION: 'c34e168e865dd4d57191e05232f60f5b4abedcb0'
+      CAPTURE_TREE: 'f6d0cbb0c0e6372aaea7765c0f0b4ed14d5ba2b3'
+      CAPTURE_CONTRACT: 'verification/hosted-contract.json'
+    steps:
+      - name: Check out the validation helpers
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Check out the exact scientific source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.CAPTURE_REVISION }}
+          path: checked-source
+          persist-credentials: false
+      - name: Verify the source and helper pins
+        shell: bash
+        run: |
+          test "$(git -C checked-source rev-parse HEAD)" = "$CAPTURE_REVISION"
+          test "$(git -C checked-source rev-parse 'HEAD^{tree}')" = "$CAPTURE_TREE"
+          (
+            cd verification/hosted_validation
+            printf '%s\n' \
+              '7899ba20a77ed91ec54962611fbf93afb4c588a16af211686c742cde51d11c29  capture_hosted_math.cjs' \
+              'edbc2d72af94e96b78166d74b66fcea150134f2f3ebaaea121e9057768e1dbfe  check_rendered_math.py' |
+              sha256sum --check
+          )
+      - name: Set up Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Install the isolated capture runtime
+        shell: bash
+        run: |
+          npm install --prefix "$RUNNER_TEMP/revision-hosted-runtime" --no-audit --no-fund playwright@1.56.1 mathjax-full@3.2.1
+          node "$RUNNER_TEMP/revision-hosted-runtime/node_modules/playwright/cli.js" install chromium
+      - name: Compare the exact hosted source at both widths
+        shell: bash
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/revision-hosted-runtime/node_modules"
+          capture=(
+            node verification/hosted_validation/capture_hosted_math.cjs
+            --root "$GITHUB_WORKSPACE/checked-source"
+            --repository "$GITHUB_REPOSITORY"
+            --revision "$CAPTURE_REVISION"
+          )
+          if [[ -n "$CAPTURE_CONTRACT" ]]; then
+            capture+=(--contract "$GITHUB_WORKSPACE/checked-source/$CAPTURE_CONTRACT")
+          fi
+          if "${capture[@]}" --output "$RUNNER_TEMP/hosted-math-first"; then
+            exit 0
+          fi
+          report="$RUNNER_TEMP/hosted-math-first/hosted-report.json"
+          if test -f "$report" && grep -Eq 'transport_failure: Error: HTTP 50[234]' "$report"; then
+            "${capture[@]}" --resume-from "$RUNNER_TEMP/hosted-math-first" --output "$RUNNER_TEMP/hosted-math-resumed"
+          else
+            exit 1
+          fi
+      - name: Preserve the actual captures and comparison results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: revision-hosted-math-${{ env.CAPTURE_REVISION }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/hosted-math-first
+            ${{ runner.temp }}/hosted-math-resumed
+          if-no-files-found: error
+          retention-days: 14
