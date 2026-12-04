@@ -233,6 +233,8 @@ Summing the four argument errors gives at most $`16\delta_T/c=\epsilon/2`$. Vect
 
 This construction applies in particular at $`d=4`$, where the sparse family exists. It shows why (9) is a high-dimensional minimax statement: classical history can learn a finite-dimensional orientation from many short runs. The dimension condition in (8) suppresses that possibility at the copy-optimal budget.
 
+The [single-copy receiver](single-copy.md) improves the dimension dependence by analyzing the cyclic phase directly. For four sources it uses $`O(d+c^{-2}\epsilon^{-2})`$ copies. The same argument scales to general loop length and gives an explicit dimension range in which coherent runs of length one attain the unrestricted copy order.
+
 ## 6. Scientific scope and attribution
 
 The decisive exchange with [Quantum Fidelity Coherence](https://github.com/GoGoKo699/Quantum-Fidelity-Coherence) is methodological. That project supplies the complete-reset accounting and the generic fixed-versus-refreshed Haar transcript comparison. This project owns the sparse-cycle phase information theorem and the resulting loop-phase run threshold. Its [block proof](block-information.md) supplies the new phase-dependent divergence, including the uniform control required when the run cap grows.

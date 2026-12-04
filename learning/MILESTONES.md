@@ -352,22 +352,22 @@ Dependencies refer to earlier targets. They are conceptual requirements, not a r
 
 **Central question:** Which apparently similar claims does the theorem leave separate?
 
-**Understanding target:** Explain fixed-dimensional single-copy tomography with $`O_d(c^{-2}\epsilon^{-2})`$ copies by stabilizing each adjacent overlap, showing why dimension-unqualified run necessity is false. Attribute cycle tests, replica hierarchies, polar compilation, sample simulation, and the sister's transcript comparison alongside quantum U-statistics and the four-bank phase calculation.
+**Understanding target:** Explain why independent random bases give centered tangent errors and why only adjacent edge errors share source data. Derive the single-copy budget $`O(Ld+L^2c^{-2}\epsilon^{-2})`$ and identify where it attains the unrestricted copy order. Attribute the Haar observations and the sister's fixed-versus-refreshed argument.
 
 **Dependencies and story role:** M02–M03, M11–M12, M18–M28. It connects the matched tradeoff to its operational uses and limits.
 
-**Conceptual connection:** Purity, stationary independent specimens, accessible controlled registers, a discrete loop, and complete conditional reset matter. Simultaneous width, passive optics, noisy sources, mixed states, a continuum Berry phase, and root fidelity require their own statements.
+**Conceptual connection:** Fixed pure rays make classical orientation learning possible. A common orientation refreshed after every specimen would erase the information that connects the labeled measurements. The transcript comparison accounts for that distinction in large dimension.
 
-**Sources:** Watrous §§2.3, 3.1–3.2, 7.2. [Coherent-run fixed-d scope](../science/coherent-runs.md); [interpretation](../science/interpretation.md); [related work](../references/related-work.md); [bridge §12](WATROUS_BRIDGE.md#12-the-endpoint-and-its-dimension-boundary).
+**Sources:** Watrous §§2.3, 3.1–3.2, 7.2. [Single-copy receiver](../science/single-copy.md), [fixed-orientation comparison](../science/coherent-runs.md), [related work](../references/related-work.md#8-single-copy-loop-phase-estimation) and [bridge §13](WATROUS_BRIDGE.md#13-phase-from-one-copy-per-run).
 
 ### M30 — One explanation of geometric phase and coherent access
 
 **Central question:** How do transport, collective measurements, and complete resets determine the cost of geometric phase estimation?
 
-**Understanding target:** Connect projector transport, charged compilation, loop readout, and unrestricted copy necessity to the optimal four-copy experiment, uniform winding/Jensen estimate, fixed-source transcript comparison, and four-bank spectral measurement. Explain the dimension-qualified run tradeoff and how the sister's comparison method supports both the phase and root-fidelity results.
+**Understanding target:** Connect the streaming, four-bank and single-copy receivers to their lower bounds. Explain the dimension-qualified four-state coherent-run converse through the winding/Jensen estimate and the fixed-source transcript comparison. Compare the operational costs with the one-copy phase law.
 
 **Dependencies and story role:** M12–M29. This completes the narrative by joining mechanism, resources, necessity, attribution, and scope into one account.
 
-**Conceptual connection:** The four-bank estimator gains information by acting on more copies in one run. The adaptive converse quantifies the cost of ending each run sooner even when classical memory is unrestricted.
+**Conceptual connection:** The four-bank receiver trades live registers and spectral resolution for copy efficiency. The single-copy receiver trades classical dimension-dependent learning and general basis rotations for immediate resets. Both can be compared against the unrestricted lower bound in their common four-label regime.
 
-**Sources:** Watrous Chapters 2–3, §§5.1–5.2, 7.1–7.2 as connected by the bridge. [Model](../science/model.md), [block information](../science/block-information.md), [coherent runs](../science/coherent-runs.md), [run tradeoff](../science/run-tradeoff.md), [interpretation](../science/interpretation.md), and [Watrous bridge](WATROUS_BRIDGE.md).
+**Sources:** Watrous Chapters 2–3, §§5.1–5.2, 7.1–7.2 as connected by the bridge. [Model](../science/model.md), [block information](../science/block-information.md), [coherent runs](../science/coherent-runs.md), [run tradeoff](../science/run-tradeoff.md), [single-copy receiver](../science/single-copy.md) and [Watrous bridge](WATROUS_BRIDGE.md).

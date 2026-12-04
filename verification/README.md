@@ -283,3 +283,15 @@ versions and SHA-256 digests of the script and its repository sources.
 These calculations check finite operator and probability identities. They
 leave finite gate synthesis, arbitrary reset-adaptive protocols and the
 large-dimension minimax law to the analytic account.
+
+## Single-copy phase checks
+
+Run the [single-copy estimator checks](single_copy_checks.py) from the repository root.
+
+~~~bash
+python verification/single_copy_checks.py
+~~~
+
+The script writes [single_copy_results.json](single_copy_results.json) and accepts an optional `--output` path. The output records the seed, versions and SHA-256 digests of the proof, script and requirements. The script uses the exact mathematical law of the observed ray from a Haar basis. The squared parallel component has a beta distribution with parameters 2 and $`d-1`$, and the orthogonal direction is uniformly distributed over its complex unit sphere. One numerical experiment compares the observed covariance to its expected matrix. A separate deterministic calculation checks isotropic second moments and the bilinear tangent formula by averaging over a finite set of exactly isotropic directions.
+
+Eight seeded cases use sparse loops of length four or eight, two copy budgets and several dimensions and overlaps. They record the empirical circular error and ray infidelity, check the angle under gauge changes, cyclic shifts and orientation reversal, and verify the quadratic remainder when the relative overlap errors are small. The finite simulations illustrate the estimates. The [analytical proof](../science/single-copy.md) establishes the uniform copy bound and the dimension-qualified lower law.

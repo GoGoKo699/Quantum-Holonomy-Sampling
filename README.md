@@ -1,6 +1,6 @@
 # Quantum Holonomy Sampling
 
-**How many copies of unknown quantum states are needed to learn the geometric phase around a loop?** This project gives a coherent algorithm and a nearly matching statistical lower bound. The copy cost depends polynomially on the loop length and local overlap, even when direct cyclic interference has exponentially small visibility.
+**How many copies of unknown quantum states are needed to learn the geometric phase around a loop?** The copy cost depends polynomially on the loop length and local overlap, even when direct cyclic interference has exponentially small visibility. In a dimension range that grows with the required accuracy, one measurement per specimen attains the unrestricted copy order.
 
 There are $`L`$ classically labeled sources of independent pure states $`|\psi_j\rangle`$. Neighboring overlap amplitudes obey $`|\langle\psi_j|\psi_{j+1}\rangle|\ge c\gt 0`$, with $`|\psi_{L+1}\rangle=|\psi_1\rangle`$. The target is
 
@@ -23,7 +23,7 @@ T=\epsilon^{-2}\max\left\{c^{-2},\,c^{-8}b^{-3}\right\}.
 
 The construction applies in any dimension. The matching lower bound requires $`d\ge9216T^2`$ when $`4\le b\lt c^{-2}`$. At $`b\ge c^{-2}`$ it holds for $`d\ge4`$. The weak-overlap regime is $`0\lt c\le1/4`$, with $`0\lt\epsilon\le\pi/16`$ and success probability at least $`2/3`$. This gives an inverse-cube saving in the total copy count as the run cap grows below the crossover. The receiver measures the spectrum of a coherent average of cycles over four banks. The exact variance of this observable supplies the saving.
 
-The [block-information account](science/block-information.md) gives the exact four-copy optimum. [Coherent runs](science/coherent-runs.md) proves the original endpoint and the fixed-source comparison, with the general transcript method supplied by [Quantum Fidelity Coherence](https://github.com/GoGoKo699/Quantum-Fidelity-Coherence). At fixed finite dimension, single-copy tomography permits the same weak-overlap exponent as long coherent runs, with dimension-dependent constants. A consumed-copy bound per run is distinct from a live-width bound.
+The [block-information account](science/block-information.md) gives the exact four-copy optimum. [Coherent runs](science/coherent-runs.md) proves the original endpoint and the fixed-source comparison, with the general transcript method supplied by [Quantum Fidelity Coherence](https://github.com/GoGoKo699/Quantum-Fidelity-Coherence). A consumed-copy bound per run is distinct from a live-width bound.
 
 ## Principal result
 
@@ -31,10 +31,11 @@ For circular accuracy $`0\lt \epsilon\le\pi/16`$ and success probability at leas
 
 | Result | Total source copies | Scope |
 |---|---|---|
-| Coherent upper bound | $`O\!\left(L^2c^{-2}\epsilon^{-2}\log^2(L/\epsilon)\right)`$ | $`L\ge4`$, all $`0\lt c\le1`$; independent of Hilbert-space dimension $`d`$ |
+| [Streaming coherent transport](science/algorithm.md) | $`O\!\left(L^2c^{-2}\epsilon^{-2}\log^2(L/\epsilon)\right)`$ | Polynomial circuit cost and copy budget independent of $`d`$ |
+| [Single-copy measurements](science/single-copy.md) | $`O\!\left(Ld+L^2c^{-2}\epsilon^{-2}\right)`$ | One consumed specimen per run and a general basis rotation on its register |
 | Minimax lower bound | $`\Omega\!\left(L^2c^{-2}\epsilon^{-2}\right)`$ | $`L\ge4`$, $`d\ge L`$, $`0\lt c\le1/4`$; arbitrary collective and adaptive protocols |
 
-The powers of loop length, reciprocal overlap and accuracy therefore match up to logarithms in the lower-bound regime. The theorem counts every consumed copy. The [precise model](science/model.md) defines the worst-case copy cap and distinguishes overlap amplitude from squared fidelity.
+The single-copy upper bound matches the unrestricted order for $`L\le d=O(Lc^{-2}\epsilon^{-2})`$ in the stated weak-overlap regime. Measure each specimen in an independent random basis, extract one ray per source from the observed covariance, and take the phase of the product of reconstructed adjacent overlaps. The phase estimate benefits from the directions of the random ray errors even when the rays themselves are still imprecise in norm. The [precise model](science/model.md) defines the worst-case copy cap and the overlap-amplitude convention.
 
 ## Run the loop-phase estimator
 
@@ -66,6 +67,7 @@ with nonzero overlaps only between neighbors on a ring. Direct full-cycle measur
 | Why can no collective or adaptive protocol beat the stated scale? | [Finite lower bound](science/lower-bound.md) |
 | What can the optimal four-copy block reveal about phase? | [Block information](science/block-information.md) |
 | How does the copy cost depend on the coherent-run cap? | [Run tradeoff](science/run-tradeoff.md) and [adaptive transcript theorem](science/coherent-runs.md) |
+| When does one basis measurement per specimen suffice at the optimal copy order? | [Single-copy phase estimation](science/single-copy.md) |
 | What happens on a sparse loop, and what does the direct test cost? | [Worked examples and comparison](science/examples.md) |
 | What does the result change operationally? | [Physical interpretation](science/interpretation.md) |
 | Which results are inherited, and which models differ? | [Related work](references/related-work.md) and [bibliography](references/references.bib) |
@@ -82,7 +84,7 @@ Start with the [learning overview](learning/README.md) for the study routes. The
 
 ## Processing resources
 
-For the streaming transport algorithm, write $`n=\lceil\log_2 d\rceil`$. Its known-angle quantum gate count is $`O(nN)`$, where $`N`$ is the explicit copy budget. Program copies can be streamed using $`2n+O(\log(1/\epsilon))`$ live qubits. A finite universal gate set adds synthesis logarithms. Classical phase-sequence compilation is charged separately and can dominate quantum processing in some parameter regimes; copy optimality is not a claim of universally optimal end-to-end runtime. The [four-bank implementation](science/run-tradeoff.md#finite-precision-implementation) uses a different width and gate budget, with all four banks held through spectral readout.
+For the streaming transport algorithm, write $`n=\lceil\log_2 d\rceil`$. Its known-angle quantum gate count is $`O(nN)`$, where $`N`$ is the explicit copy budget. Program copies can be streamed using $`2n+O(\log(1/\epsilon))`$ live qubits. A finite universal gate set adds synthesis logarithms. Classical phase-sequence compilation is charged separately and can dominate quantum processing in some parameter regimes. The [four-bank implementation](science/run-tradeoff.md#finite-precision-implementation) stores its banks simultaneously and resolves the quadratures at scale $`\epsilon c^4`$. The [single-copy receiver](science/single-copy.md#dimension-and-implementation) uses a random basis rotation on each measured $`d`$-dimensional register, with classical covariance and eigenspace computation.
 
 ## Reproduce the finite checks
 
@@ -93,9 +95,10 @@ python verification/checks.py
 python verification/block_phase_checks.py
 python verification/stock_information_checks.py
 python verification/run_tradeoff_checks.py
+python verification/single_copy_checks.py
 ```
 
-The [verification guide](verification/README.md) and [recorded results](verification/results.json) cover transport and gauge identities, sparse Gram families, coherent Fourier readout, controlled sample simulation with entangled references, and the four-bank variance and spectral readout. The numerical checks inspect finite circuits and algebraic identities. General complexity guarantees follow from the analytical proofs and their cited dependencies; the suite does not compile a complete QSVT instance or numerically optimize a diamond norm.
+The [verification guide](verification/README.md) covers transport and gauge identities, sparse Gram families, coherent Fourier readout, controlled sample simulation with entangled references, the bank variance and spectral readout, and the single-copy estimator. The numerical checks inspect finite circuits, statistical examples and algebraic identities. General complexity guarantees follow from the analytical proofs and their cited dependencies; the suite does not compile a complete QSVT instance or numerically optimize a diamond norm.
 
 ## Operational scope
 
